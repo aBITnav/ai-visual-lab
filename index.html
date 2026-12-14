@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Visual Lab — From Regression & CNNs to Attention, MoE, Diffusion & Reasoning AI</title>
+  <meta name="description" content="3Blue1Brown-inspired interactive visual laboratory of AI architectures: Regression, DNN, CNN, RNN/LSTM, Attention Is All You Need, RoPE, KV-Cache, FlashAttention, Sparse MoE, Mamba SSM, LoRA, Diffusion/Flow Matching, RLHF/DPO/GRPO, and Test-Time Reasoning — with GPU WebGL shaders and multi-generation scaling graphs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=1.0" />
+</head>
+<body>
+  <!-- Global Top Navigation Bar -->
+  <header class="global-nav">
+    <div class="nav-brand">
+      <div class="brand-glyph">∇</div>
+      <div>
+        <h1>AI Visual Lab</h1>
+        <p>Regression → Attention → Frontier Reasoning</p>
+      </div>
+    </div>
+
+    <nav class="mode-tabs" id="modeTabs" aria-label="Workspace Modes">
+      <button class="mode-tab active" data-mode="lab">🧠 Era Lab (14)</button>
+      <button class="mode-tab" data-mode="shaders">✨ WebGL Shaders</button>
+      <button class="mode-tab" data-mode="graphs">📈 Gen Graphs</button>
+      <button class="mode-tab" data-mode="lineage">🗺 Evolution Map</button>
+      <button class="mode-tab" data-mode="quiz">🎯 AI Quiz Arena</button>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="toggleSidebarBtn" title="Toggle Explorer Sidebar">☰</button>
+      <a class="repo-link" href="https://github.com/aBITnav/ai-visual-lab" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </header>
+
+  <div class="workspace-shell" id="workspaceShell">
+    <!-- Collapsible Context Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top" id="sidebarHeader">
+        <div class="search-wrap" id="searchWrap">
+          <input id="sidebarSearch" type="search" placeholder="Filter architectures (e.g. Attention, MoE)..." aria-label="Filter items" />
+        </div>
+        <div class="filter-pills" id="sidebarFilters"></div>
+      </div>
+      <div class="sidebar-list" id="sidebarList"></div>
+    </aside>
+
+    <!-- ===================== MODE 1: INTERACTIVE ERA LAB (14 MODULES) ===================== -->
+    <main class="view-pane active" id="view-lab">
+      <div class="sim-top-bar">
+        <div class="chapter-heading">
+          <span class="pill-badge gold" id="modBadge">Gen II · 2017</span>
+          <h2 id="modTitle">Attention Is All You Need — Self-Attention Visualized</h2>
+        </div>
+        <div class="transport-bar">
+          <button class="ctrl-btn primary" id="btnPlayPause">⏸ Pause</button>
+          <button class="ctrl-btn" id="btnReset">↺ Reset</button>
+          <button class="ctrl-btn" id="btnSlowMo">🐢 1.0×</button>
+          <button class="ctrl-btn" id="btnAutoSpin" title="Toggle 3D camera turntable">⟳ Orbit</button>
+          <button class="ctrl-btn" id="btnPrev" title="Previous (←)">←</button>
+          <button class="ctrl-btn" id="btnNext" title="Next (→)">→</button>
+        </div>
+      </div>
+
+      <!-- Dual Visualization Stage -->
+      <section class="viz-grid">
+        <div class="canvas-card">
+          <div class="card-header">
+            <span class="card-label" id="simCanvasLabel">Interactive Architecture</span>
+            <span class="equation-pill" id="mainEquation">Attention(Q,K,V)</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="simCanvas"></canvas>
+          </div>
+        </div>
+
+        <div class="canvas-card">
+          <div class="card-header">
+            <span class="card-label" id="graphCanvasLabel">Analytical Graph</span>
+            <span class="readout-pill" id="liveReadout">Live</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="graphCanvas"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabbed Bottom Inspector (Decluttered: Controls | Key Insight | Famous Models) -->
+      <section class="inspector-card">
+        <div class="inspector-tabs" id="inspectorTabs">
+          <button class="insp-tab active" data-tab="controls">🎛 Parameters &amp; Live Metrics</button>
+          <button class="insp-tab" data-tab="insight">💡 Breakthrough Insight &amp; Optimization</button>
+          <button class="insp-tab" data-tab="models">🏛 Famous Models Built On This</button>
+          <span class="shortcut-hint">Space: Play/Pause · R: Reset · ←/→: Step Era</span>
+        </div>
+
+        <div class="insp-body active" id="insp-controls">
+          <div class="controls-grid" id="controlsContainer"></div>
+          <div class="metrics-strip" id="metricsStrip"></div>
+        </div>
+
+        <div class="insp-body" id="insp-insight">
+          <div class="insight-grid" id="insightContainer"></div>
+        </div>
+
+        <div class="insp-body" id="insp-models">
+          <div class="models-grid" id="modelsContainer"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== MODE 2: WEBGL GPU SHADERS ===================== -->
+    <main class="view-pane" id="view-shaders">
+      <div class="shader-stage">
+        <div class="shader-canvas-card">
+          <div class="card-header">
+            <div class="header-title-group">
+              <span class="pill-badge gold" id="shaderBadge">WebGL GPU</span>
+              <h2 id="shaderTitle">Non-Convex Loss Landscape &amp; AdamW vs. SGD</h2>
+            </div>
+            <div class="transport-bar">
+              <span class="equation-pill" id="shaderEq">θ ← θ − η m̂ / √v̂</span>
+              <button class="ctrl-btn primary" id="shPlayBtn">⏸ Pause</button>
+              <button class="ctrl-btn" id="shResetBtn">↺ Reset View</button>
+            </div>
+          </div>
+          <div class="webgl-wrap">
+            <canvas id="webglCanvas"></canvas>
+            <div class="canvas-overlay-hint">GPU GLSL 60 FPS · Drag to orbit · Scroll to zoom</div>
+          </div>
+        </div>
+
+        <aside class="shader-side-panel">
+          <div class="glass-card">
+            <div class="panel-header"><h3>Live Shader Uniforms</h3><span class="muted-tag">GPU Real-Time</span></div>
+            <div id="shaderControls" class="controls-list"></div>
+          </div>
+          <div class="glass-card">
+            <div class="panel-header"><h3>Key Optimization Insight</h3><span class="pill-badge green">Deep Intuition</span></div>
+            <p class="insight-text" id="shaderDesc"></p>
+            <div class="callout-box" id="shaderInsight"></div>
+            <div class="models-inline" id="shaderModels"></div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- ===================== MODE 3: MULTI-GENERATION AI GRAPHS ===================== -->
+    <main class="view-pane" id="view-graphs">
+      <div class="sim-top-bar">
+        <div class="chapter-heading">
+          <span class="pill-badge purple">Multi-Generation Analytics</span>
+          <h2>Scaling Laws, Compute History, Context Windows &amp; Cost Collapse</h2>
+        </div>
+        <span class="muted-tag">Interactive cross-generation benchmarks &amp; curves</span>
+      </div>
+      <div class="gen-graphs-grid" id="genGraphsGrid"></div>
+    </main>
+
+    <!-- ===================== MODE 4: ARCHITECTURE EVOLUTION MAP ===================== -->
+    <main class="view-pane" id="view-lineage">
+      <div class="sim-top-bar">
+        <div class="chapter-heading">
+          <span class="pill-badge gold">1958 → 2026</span>
+          <h2>How Every AI Bottleneck Sparked the Next Generation</h2>
+        </div>
+        <span class="muted-tag">Click any milestone to launch its live simulation</span>
+      </div>
+      <div class="lineage-grid" id="lineageGrid"></div>
+    </main>
+
+    <!-- ===================== MODE 5: AI QUIZ ARENA ===================== -->
+    <main class="view-pane" id="view-quiz">
+      <div class="quiz-arena-shell">
+        <div class="quiz-scoreboard">
+          <div>
+            <h2>AI Architecture &amp; Systems Intuition Arena</h2>
+            <p>Test your grasp of Attention math, FlashAttention IO, MoE routing, Flow Matching, GRPO &amp; Scaling Laws.</p>
+          </div>
+          <div class="score-chips">
+            <div class="score-chip"><span class="sk">SCORE</span><span class="sv" id="qzScore">0 / 0</span></div>
+            <div class="score-chip"><span class="sk">STREAK</span><span class="sv gold" id="qzStreak">0 🔥</span></div>
+            <button class="ctrl-btn" id="qzResetBtn">↺ Reset</button>
+          </div>
+        </div>
+        <div class="glass-card" id="quizStageCard"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts (cache-busted for instant GitHub Pages updates) -->
+  <script src="js/engine.js?v=1.0"></script>
+  <script src="js/webgl_ai.js?v=1.0"></script>
+  <script src="js/gen1_foundations.js?v=1.0"></script>
+  <script src="js/gen2_transformers.js?v=1.0"></script>
+  <script src="js/gen3_efficiency.js?v=1.0"></script>
+  <script src="js/gen4_frontier.js?v=1.0"></script>
+  <script src="js/gen_graphs.js?v=1.0"></script>
+  <script src="js/ai_quiz_lineage.js?v=1.0"></script>
+  <script src="js/app.js?v=1.0"></script>
+</body>
+</html>
