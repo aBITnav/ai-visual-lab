@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2018-2026 eAbhiSoft — Abhinav Jha (aBITnav)
+ * Licensed under the eAbhiSoft Public License v1.0 (EASL-1.0)
+ * SPDX-License-Identifier: LicenseRef-EASL-1.0
+ * https://abitnav.github.io/eAbhiSoft/license.html
+ */
+
 /* ==========================================================================
    Generation II — The Transformer Revolution (Modules 05–07)
      ai-05: Attention Is All You Need — Self-Attention & Multi-Head Visualized
